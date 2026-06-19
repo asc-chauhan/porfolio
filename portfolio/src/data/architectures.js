@@ -63,31 +63,37 @@ export const resumeLensArch = {
 
 export const nielsenArch = {
   width: 440,
-  height: 250,
+  height: 280,
   nodes: [
     // Label
-    { id: "plabel", label: "DATA PIPELINE", x: 220, y: 15, color: "rgba(100, 255, 218, 0.3)" },
-    // Pipeline row - more spacing
-    { id: "airflow", label: "Airflow", x: 55, y: 55 },
-    { id: "emr", label: "EMR", x: 145, y: 55 },
-    { id: "spark", label: "Scala/Spark", x: 255, y: 55 },
-    { id: "s3", label: "S3 Parquet", x: 380, y: 55 },
-    // Validation
-    { id: "dqc", label: "DQC Check", x: 255, y: 115 },
+    { id: "blabel", label: "BACKEND APIs", x: 220, y: 15, color: "rgba(100, 255, 218, 0.3)" },
+    // Backend row
+    { id: "spring", label: "Spring Boot", x: 55, y: 55 },
+    { id: "opensearch", label: "OpenSearch", x: 175, y: 55 },
+    { id: "cache", label: "Caffeine", x: 305, y: 55 },
+    { id: "k6", label: "k6 Load Test", x: 410, y: 55 },
     // Label
-    { id: "alabel", label: "SEARCH API", x: 220, y: 155, color: "rgba(100, 255, 218, 0.3)" },
-    // API row
-    { id: "spring", label: "Spring Boot", x: 70, y: 210 },
-    { id: "opensearch", label: "OpenSearch", x: 220, y: 210 },
-    { id: "cache", label: "Caffeine", x: 360, y: 210 },
+    { id: "plabel", label: "DATA PIPELINE", x: 220, y: 110, color: "rgba(100, 255, 218, 0.3)" },
+    // Pipeline row
+    { id: "airflow", label: "Airflow", x: 55, y: 150 },
+    { id: "emr", label: "EMR", x: 155, y: 150 },
+    { id: "spark", label: "Scala/Spark", x: 270, y: 150 },
+    { id: "s3", label: "S3 Parquet", x: 390, y: 150 },
+    // Validation row
+    { id: "dqc", label: "DQC SDK", x: 155, y: 220 },
+    { id: "grafana", label: "Grafana", x: 290, y: 220 },
+    { id: "cicd", label: "CI/CD", x: 390, y: 220 },
   ],
   edges: [
+    { from: "spring", to: "opensearch" },
+    { from: "opensearch", to: "cache" },
+    { from: "cache", to: "k6" },
     { from: "airflow", to: "emr" },
     { from: "emr", to: "spark" },
     { from: "spark", to: "s3" },
     { from: "spark", to: "dqc" },
-    { from: "spring", to: "opensearch" },
-    { from: "opensearch", to: "cache" },
+    { from: "dqc", to: "grafana" },
+    { from: "s3", to: "cicd" },
   ],
 };
 

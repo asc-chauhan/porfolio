@@ -26,13 +26,14 @@ export const experience = [
     location: "Bangalore",
     period: "July 2025 – Present",
     points: [
-      "Designed idempotent incremental merge logic to detect and skip existing partitions, reducing daily write volume from 162M+ to ~2M rows across 17 international markets.",
-      "Owned and productionized a scalable data processing service mapping 500+ group campaigns across 3 publisher groups, replacing ad-hoc scripts with a modular, deployment-ready backend integrated into CI/CD.",
-      "Led a schema migration by refactoring data models, transformation logic, and extending the EMR bootstrap configuration across the reporting module, validated with unit tests, ensuring zero downstream breakage.",
-      "Integrated DQC SDK into the n1-airf ingestion pipeline to run automated data quality checks before writes, catching bad records early and preventing downstream data issues.",
-      "Built a filter search and entity resolution API over OpenSearch with multi-index queries, fuzzy matching, confidence-based ranking, and Caffeine caching to resolve ambiguous inputs and power cascading typeahead filters.",
+      "Built filter search and entity resolution APIs in a Spring Boot microservice over OpenSearch with multi-index queries, wildcard matching, field collapsing, and hierarchical filter resolution (advertiser → campaign → publisher) — serving 600+ users across 200K+ campaign entities with sub-400ms response times.",
+      "Designed a caching strategy using Caffeine (TTL-based eviction, 500-entry cap) achieving sub-10ms cached responses. Conducted k6 load testing validating p95 < 390ms at 15 req/s with 0% error rate under concurrent load.",
+      "Designed idempotent incremental merge logic with partition-level deduplication, reducing daily write volume from 162M+ to ~2M rows (98.7% reduction) across 17 international markets, cutting EMR compute costs and eliminating redundant S3 overwrites.",
+      "Owned and productionized a publisher-vs-publisher methodology service mapping 500+ group campaigns across 3 publisher groups, replacing ad-hoc scripts with a modular, config-driven Python backend integrated into CI/CD.",
+      "Led a schema migration across 3 source tables (tv_panel_viewing, IVT, billing) by refactoring data models, transformation logic, and EMR bootstrap configurations — delivered with zero downstream breakage across production pipelines.",
+      "Integrated DQC SDK into the ingestion pipeline with automated quality checks publishing to Grafana dashboards, eliminating 100% of manual validation effort and enabling real-time data health observability.",
     ],
-    tech: ["Python", "Scala", "Spark", "Airflow", "AWS EMR", "S3", "Java", "Spring Boot", "OpenSearch", "CI/CD"],
+    tech: ["Java", "Spring Boot", "OpenSearch", "Caffeine", "k6", "Python", "Scala", "Spark", "Airflow", "AWS EMR", "S3", "Grafana", "CI/CD"],
   },
   {
     company: "Texas Instruments",
@@ -129,9 +130,9 @@ export const projects = [
 
 export const skills = {
   Languages: ["C++", "Java", "Python", "Scala", "SQL"],
-  "Frameworks & Tools": ["Spring Boot", "Spring Security", "React", "Redux", "FastAPI", "Apache Spark", "Airflow"],
-  "Databases & Infra": ["AWS (S3, EMR)", "Docker", "Git", "CI/CD", "Redis", "MongoDB", "OpenSearch"],
-  Concepts: ["REST APIs", "Microservices", "System Design", "OOP", "Design Patterns", "DSA", "DBMS", "OS"],
+  "Frameworks & Tools": ["Spring Boot", "Spring Security", "React", "Redux", "FastAPI", "Apache Spark", "Airflow", "k6", "Grafana", "ScalaTest"],
+  "Databases & Infra": ["AWS (S3, EMR)", "Docker", "Kubernetes", "Git", "CI/CD", "Redis", "MongoDB", "OpenSearch", "PostgreSQL"],
+  Concepts: ["REST APIs", "Microservices", "System Design", "OOP", "Design Patterns", "DSA", "DBMS", "OS", "CN"],
 };
 
 export const education = {
