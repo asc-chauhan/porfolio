@@ -14,22 +14,13 @@ import ScrollProgress from "./components/ScrollProgress";
 import BackToTop from "./components/BackToTop";
 import CustomCursor from "./components/CustomCursor";
 import Terminal from "./components/Terminal";
-import GateScreen from "./components/GateScreen";
 import BootLoader from "./components/BootLoader";
 import SectionDivider from "./components/SectionDivider";
 import StatusBadge from "./components/StatusBadge";
 
 export default function App() {
-  const [unlocked, setUnlocked] = useState(false);
-  const [showGate, setShowGate] = useState(true);
-  const [booting, setBooting] = useState(false);
+  const [booting, setBooting] = useState(true);
   const [ready, setReady] = useState(false);
-
-  const handleUnlock = () => {
-    setUnlocked(true);
-    setBooting(true);
-    setTimeout(() => setShowGate(false), 500);
-  };
 
   const handleBootComplete = () => {
     setBooting(false);
@@ -56,18 +47,7 @@ export default function App() {
 
   return (
     <>
-      {/* Gate screen - slot machine */}
-      {showGate && (
-        <div
-          className={`transition-opacity duration-500 ${
-            unlocked ? "opacity-0" : "opacity-100"
-          }`}
-        >
-          <GateScreen onUnlock={handleUnlock} />
-        </div>
-      )}
-
-      {/* Boot loader - after slot machine, before portfolio */}
+      {/* Boot loader - shown before portfolio */}
       {booting && <BootLoader onComplete={handleBootComplete} />}
 
       {/* Main portfolio - hidden until boot complete */}

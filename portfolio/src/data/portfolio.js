@@ -26,14 +26,16 @@ export const experience = [
     location: "Bangalore",
     period: "July 2025 – Present",
     points: [
-      "Built filter search and entity resolution APIs in a Spring Boot microservice over OpenSearch with multi-index queries, wildcard matching, field collapsing, and hierarchical filter resolution (advertiser → campaign → publisher) — serving 600+ users across 200K+ campaign entities with sub-400ms response times.",
-      "Designed a caching strategy using Caffeine (TTL-based eviction, 500-entry cap) achieving sub-10ms cached responses. Conducted k6 load testing validating p95 < 390ms at 15 req/s with 0% error rate under concurrent load.",
-      "Designed idempotent incremental merge logic with partition-level deduplication, reducing daily write volume from 162M+ to ~2M rows (98.7% reduction) across 17 international markets, cutting EMR compute costs and eliminating redundant S3 overwrites.",
-      "Owned and productionized a publisher-vs-publisher methodology service mapping 500+ group campaigns across 3 publisher groups, replacing ad-hoc scripts with a modular, config-driven Python backend integrated into CI/CD.",
-      "Led a schema migration across 3 source tables (tv_panel_viewing, IVT, billing) by refactoring data models, transformation logic, and EMR bootstrap configurations — delivered with zero downstream breakage across production pipelines.",
-      "Integrated DQC SDK into the ingestion pipeline with automated quality checks publishing to Grafana dashboards, eliminating 100% of manual validation effort and enabling real-time data health observability.",
+      "Built a natural-language entity resolution API (Spring Boot) resolving free-text into 6 entity types via a single OpenSearch msearch across 3 indices — serving 600+ users at p95 390ms with 0% errors.",
+      "Engineered its ranking pipeline: score normalization to 0–1 confidence, relevance cutoff, entity-key deduplication, and multi-tier deterministic sort over 200K+ entities.",
+      "Built cascading filter-search endpoints using OpenSearch field collapsing and two-phase cross-index lookups for dependent (advertiser → campaign → publisher) filters.",
+      "Designed an end-to-end Airflow DAG (15 tasks) orchestrating transient EMR clusters through sequential Spark steps, MDL catalog ingestion, and post-run DQA.",
+      "Designed idempotent incremental merge with partition-level dedup, cutting daily write volume from 162M+ to ~2M rows (98.7%) across 17 markets and eliminating redundant S3 overwrites.",
+      "Led a schema migration across data models, Spark transformation logic, and EMR bootstrap configs with zero downstream breakage on production pipelines.",
+      "Integrated a DQC SDK with per-campaign failure publishing (Trino) that auto-escalates ticket severity by distinct-campaign blast radius, eliminating 100% of manual validation.",
+      "Built a personal MCP server (Python, FastMCP) with 20+ tools over Airflow, EMR lifecycle, S3, and Trino SQL to automate day-to-day pipeline debugging.",
     ],
-    tech: ["Java", "Spring Boot", "OpenSearch", "Caffeine", "k6", "Python", "Scala", "Spark", "Airflow", "AWS EMR", "S3", "Grafana", "CI/CD"],
+    tech: ["Java", "Spring Boot", "OpenSearch", "k6", "Python", "Scala", "Spark", "Airflow", "AWS EMR", "S3", "Trino", "FastMCP", "CI/CD"],
   },
   {
     company: "Texas Instruments",
@@ -41,8 +43,8 @@ export const experience = [
     location: "Bangalore",
     period: "Aug 2024 – Dec 2024",
     points: [
-      "Developed a Python-based I2C communication interface to programmatically read/write motor control parameters to EEPROM, eliminating manual register-level configuration.",
-      "Built a configurable automation tool accepting user-defined parameters to execute end-to-end workflows, significantly reducing manual effort and repetitive testing cycles.",
+      "Built a Python I2C interface to read/write motor control parameters to EEPROM, replacing manual register-level configuration.",
+      "Built a configurable automation tool for end-to-end motor testing, cutting repetitive manual test cycles.",
       "Analyzed competitor chips for Brushless DC motors, informing sensorless field-oriented control improvements.",
     ],
     tech: ["Python", "I2C", "EEPROM", "Embedded Systems"],
@@ -65,12 +67,13 @@ export const projects = [
   {
     title: "Full-Stack eCommerce Platform",
     description:
-      "Complete eCommerce platform with JWT auth, role-based access control, Stripe payments, and admin analytics dashboard.",
+      "Complete eCommerce platform with stateless JWT auth, role-based access control, a tamper-proof Stripe checkout, and admin analytics.",
     highlights: [
-      "Stateless JWT auth with HTTP cookie & Bearer token strategies via Spring Security",
-      "Stripe PaymentIntent API with stepper-based checkout flow",
-      "Normalized relational schema (10 JPA entities) with dynamic search",
-      "Admin analytics dashboard with aggregate JPQL queries",
+      "Stateless JWT auth (HttpOnly cookie, BCrypt) with role-based access control",
+      "Hardened public signup and cart/address endpoints against privilege escalation and IDOR",
+      "Server-authoritative Stripe flow recomputing the charge from the cart to block amount tampering",
+      "Resolved stock race conditions with JPA optimistic locking and idempotent PaymentIntent-keyed orders",
+      "Cut checkout writes from 3N to 3 queries via batched stock updates and bulk cart clears",
     ],
     tech: ["Spring Boot", "React", "Redux", "PostgreSQL", "Spring Security", "Stripe", "Tailwind CSS"],
     live: "https://ecom-frontend-mv6g.onrender.com",
@@ -82,12 +85,13 @@ export const projects = [
   {
     title: "ResumeLens – AI Resume Analyzer",
     description:
-      "Async resume analysis platform using Gemini 2.5 Flash multimodal model to generate ATS scores and critique with optional job description matching.",
+      "Async resume analysis platform using the Gemini 2.5 multimodal model for ATS scoring and critique, with optional job-description matching.",
     highlights: [
-      "Producer-consumer pipeline using Redis Queue with Valkey",
-      "5-stage state machine: saving → queued → converting → analyzing → processed",
-      "Non-blocking file I/O with aiofiles and PDF-to-image conversion",
-      "Containerized 4 services with Docker Compose",
+      "Producer-consumer pipeline (Redis Queue + up to 5 workers) at ~200ms API latency",
+      "Gemini 2.5 multimodal ATS scoring on PDF page images plus extracted text",
+      "JD-matching that scores a resume against a pasted or uploaded job description",
+      "4 resilience patterns: rate limiting, circuit breaker, backpressure, and 120s job timeouts",
+      "Redis-availability detection with an in-process fallback for zero-downtime deploys",
     ],
     tech: ["FastAPI", "MongoDB", "Redis", "Docker", "Gemini AI", "Python"],
     live: "https://resume-analyser-i9y1.onrender.com",
@@ -130,8 +134,8 @@ export const projects = [
 
 export const skills = {
   Languages: ["C++", "Java", "Python", "Scala", "SQL"],
-  "Frameworks & Tools": ["Spring Boot", "Spring Security", "React", "Redux", "FastAPI", "Apache Spark", "Airflow", "k6", "Grafana", "ScalaTest"],
-  "Databases & Infra": ["AWS (S3, EMR)", "Docker", "Kubernetes", "Git", "CI/CD", "Redis", "MongoDB", "OpenSearch", "PostgreSQL"],
+  "Frameworks & Tools": ["Spring Boot", "Spring Security", "React", "Redux", "FastAPI", "Apache Spark", "Airflow", "k6", "ScalaTest"],
+  "Databases & Infra": ["AWS (S3, EMR)", "Docker", "Kubernetes", "Git", "CI/CD", "Redis", "MongoDB", "OpenSearch/Elasticsearch", "PostgreSQL", "MySQL"],
   Concepts: ["REST APIs", "Microservices", "System Design", "OOP", "Design Patterns", "DSA", "DBMS", "OS", "CN"],
 };
 

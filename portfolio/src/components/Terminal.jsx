@@ -8,6 +8,7 @@ const COMMANDS = {
   skills      - My tech stack
   projects    - Things I've built
   experience  - Work history
+  achievements- Milestones & stats
   contact     - How to reach me
   education   - Academic background
   hobbies     - What I do for fun
@@ -45,11 +46,18 @@ ${about.bio2}`,
   experience: () => `> Work Experience:
 
 [Nielsen] MTS-I | July 2025 – Present | Bangalore
-  • Data pipelines, Spark, Airflow, OpenSearch APIs
-  • Reduced daily writes from 162M+ to ~2M rows
+  • NL entity resolution API over OpenSearch (600+ users, p95 390ms)
+  • 15-task Airflow DAG orchestrating transient EMR + Spark
+  • Reduced daily writes from 162M+ to ~2M rows (98.7%)
+  • Built a personal MCP server (FastMCP, 20+ tools)
 
 [Texas Instruments] Embedded Software Intern | Aug–Dec 2024 | Bangalore
   • Python I2C communication, automation tooling`,
+
+  achievements: () => `> Achievements:
+
+  🏆 LeetCode: 572 problems solved
+  📈 Peak contest rating: 1838`,
 
   contact: () => `> Get in touch:
 

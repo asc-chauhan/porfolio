@@ -81,7 +81,7 @@ export const nielsenArch = {
     { id: "s3", label: "S3 Parquet", x: 390, y: 150 },
     // Validation row
     { id: "dqc", label: "DQC SDK", x: 155, y: 220 },
-    { id: "grafana", label: "Grafana", x: 290, y: 220 },
+    { id: "dashboard", label: "DQA Dashboard", x: 290, y: 220 },
     { id: "cicd", label: "CI/CD", x: 390, y: 220 },
   ],
   edges: [
@@ -92,7 +92,7 @@ export const nielsenArch = {
     { from: "emr", to: "spark" },
     { from: "spark", to: "s3" },
     { from: "spark", to: "dqc" },
-    { from: "dqc", to: "grafana" },
+    { from: "dqc", to: "dashboard" },
     { from: "s3", to: "cicd" },
   ],
 };
